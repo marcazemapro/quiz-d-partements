@@ -147,6 +147,21 @@
     border-color: var(--accent);
   }
   @media (prefers-color-scheme: dark) { button.primary { color: #10131a; } }
+
+  /* Bouton « Suivant » : une barre se remplit pendant 3 secondes,
+     puis le jeu passe automatiquement à la suite. */
+  #next { position: relative; overflow: hidden; }
+  #next.compte-a-rebours::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: remplissage 3s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes remplissage { to { transform: scaleX(1); } }
   button.secondary { margin-top: 10px; width: 100%; text-align: center; }
   button small { color: var(--muted); }
   .feedback { min-height: 1.5em; margin: 14px 0 0; font-weight: 600; }
@@ -257,6 +272,16 @@
   let index = 0;
   let score = 0;
 
+  // Passage automatique à la suite, 3 secondes après chaque réponse
+  const DELAI_AUTO_MS = 3000;
+  let minuteur = null;
+
+  function arreterMinuteur() {
+    clearTimeout(minuteur);
+    minuteur = null;
+    $("next").classList.remove("compte-a-rebours");
+  }
+
   function melanger(liste) {
     const copie = [...liste];
     for (let i = copie.length - 1; i > 0; i--) {
@@ -267,6 +292,7 @@
   }
 
   function afficherMenu() {
+    arreterMinuteur();
     game.hidden = true;
     end.hidden = true;
     menu.hidden = false;
@@ -274,6 +300,7 @@
   }
 
   function nouvellePartie() {
+    arreterMinuteur();
     questions = melanger(DEPARTEMENTS).slice(0, QUESTIONS_PAR_PARTIE);
     index = 0;
     score = 0;
@@ -344,9 +371,16 @@
     const derniere = index === questions.length - 1;
     $("next").textContent = derniere ? "Voir mon score" : "Suivant";
     $("next").hidden = false;
+
+    // Le bouton reste cliquable pour aller plus vite, mais sans clic
+    // le jeu avance seul au bout de 3 secondes (barre qui se remplit).
+    arreterMinuteur();
+    $("next").classList.add("compte-a-rebours");
+    minuteur = setTimeout(suite, DELAI_AUTO_MS);
   }
 
   function suite() {
+    arreterMinuteur();
     index++;
     if (index < questions.length) {
       afficherQuestion();
