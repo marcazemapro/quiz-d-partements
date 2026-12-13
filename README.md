@@ -20,10 +20,10 @@ Deux modes de jeu au choix :
 - **Numéro → nom** : on voit un numéro (par exemple `31`) et on cherche le département
 - **Nom → numéro** : on voit un nom (par exemple `Gers`) et on cherche son numéro
 
-Deux niveaux de difficulté au choix :
+Deux niveaux de difficulté, avec un interrupteur dans le menu :
 
-- **Standard** : 4 réponses possibles par question
-- **Avancé** : 9 réponses possibles par question
+- **Standard** (interrupteur éteint) : 4 réponses possibles par question
+- **Avancé** (interrupteur allumé) : 9 réponses possibles, présentées en 3 colonnes de 3
 
 Dans tous les cas :
 
