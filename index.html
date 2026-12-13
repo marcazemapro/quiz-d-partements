@@ -53,6 +53,26 @@
   .question { font-size: 1.25rem; margin: 0 0 16px; }
   .question strong { color: var(--accent); font-size: 1.6rem; }
   .choices { display: grid; gap: 10px; }
+  .choices.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .choices.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .choices.cols-2 button, .choices.cols-3 button { overflow-wrap: anywhere; }
+  fieldset { margin: 0 0 18px; padding: 0; border: 0; display: grid; gap: 10px; }
+  legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .option:has(input:checked) {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  }
+  .option input { margin-top: 4px; accent-color: var(--accent); }
+  .option small { color: var(--muted); }
   button {
     font: inherit;
     padding: 12px 14px;
@@ -69,6 +89,7 @@
   button.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 15%, var(--card)); }
   button.primary {
     margin-top: 16px;
+    width: 100%;
     text-align: center;
     color: #fff;
     background: var(--accent);
@@ -85,13 +106,34 @@
 <body>
 <main>
   <h1>Quiz des départements</h1>
-  <p class="sub" id="sub">Choisis ton mode de jeu.</p>
+  <p class="sub" id="sub">Choisis ton mode de jeu et ta difficulté.</p>
 
   <section id="menu">
-    <div class="choices">
-      <button type="button" data-mode="numero-nom">Numéro → nom<br><small>Retrouver le département à partir de son numéro</small></button>
-      <button type="button" data-mode="nom-numero">Nom → numéro<br><small>Retrouver le numéro à partir du nom du département</small></button>
-    </div>
+    <fieldset>
+      <legend>Mode de jeu</legend>
+      <label class="option">
+        <input type="radio" name="mode" value="numero-nom" checked>
+        <span>Numéro → nom<br><small>Retrouver le département à partir de son numéro</small></span>
+      </label>
+      <label class="option">
+        <input type="radio" name="mode" value="nom-numero">
+        <span>Nom → numéro<br><small>Retrouver le numéro à partir du nom du département</small></span>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Difficulté</legend>
+      <label class="option">
+        <input type="radio" name="niveau" value="4" checked>
+        <span>Standard<br><small>4 réponses possibles</small></span>
+      </label>
+      <label class="option">
+        <input type="radio" name="niveau" value="9">
+        <span>Avancé<br><small>9 réponses possibles</small></span>
+      </label>
+    </fieldset>
+
+    <button class="primary" id="play" type="button">Jouer</button>
   </section>
 
   <section id="game" hidden>
@@ -107,7 +149,7 @@
     <p class="score" id="score"></p>
     <p id="comment"></p>
     <button class="primary" id="restart">Rejouer</button>
-    <button class="secondary" id="change-mode">Changer de mode</button>
+    <button class="secondary" id="change-mode">Retour au menu</button>
   </section>
 </main>
 
@@ -151,7 +193,6 @@
   ];
 
   const QUESTIONS_PAR_PARTIE = 10;
-  const NB_CHOIX = 4;
 
   const $ = (id) => document.getElementById(id);
   const menu = $("menu"), game = $("game"), end = $("end");
@@ -159,6 +200,8 @@
   // "numero-nom" : on voit le numéro, on cherche le nom
   // "nom-numero" : on voit le nom, on cherche le numéro
   let mode = "numero-nom";
+  // Nombre de réponses proposées : 4 (standard) ou 9 (avancé)
+  let nbChoix = 4;
   let questions = [];
   let index = 0;
   let score = 0;
@@ -176,7 +219,7 @@
     game.hidden = true;
     end.hidden = true;
     menu.hidden = false;
-    $("sub").textContent = "Choisis ton mode de jeu.";
+    $("sub").textContent = "Choisis ton mode de jeu et ta difficulté.";
   }
 
   function nouvellePartie() {
@@ -186,9 +229,11 @@
     menu.hidden = true;
     end.hidden = true;
     game.hidden = false;
-    $("sub").textContent = mode === "numero-nom"
+    const consigne = mode === "numero-nom"
       ? "Retrouve le département à partir de son numéro."
       : "Retrouve le numéro à partir du nom du département.";
+    const niveau = nbChoix === 4 ? "Standard" : "Avancé";
+    $("sub").textContent = `${consigne} Niveau ${niveau.toLowerCase()} (${nbChoix} réponses).`;
     afficherQuestion();
   }
 
@@ -202,7 +247,7 @@
     const position = numeroVersNom ? 1 : 0;
 
     const autres = melanger(DEPARTEMENTS.filter(([n]) => n !== numero))
-      .slice(0, NB_CHOIX - 1)
+      .slice(0, nbChoix - 1)
       .map((d) => d[position]);
     const choix = melanger([bonneReponse, ...autres]);
 
@@ -218,6 +263,9 @@
 
     const zone = $("choices");
     zone.innerHTML = "";
+    // En mode avancé, les réponses sont réparties en colonnes pour tenir à l'écran
+    zone.className = "choices";
+    if (nbChoix > 4) zone.classList.add(numeroVersNom ? "cols-2" : "cols-3");
     choix.forEach((texte) => {
       const bouton = document.createElement("button");
       bouton.type = "button";
@@ -272,11 +320,10 @@
   $("restart").addEventListener("click", nouvellePartie);
   $("change-mode").addEventListener("click", afficherMenu);
 
-  document.querySelectorAll("#menu button").forEach((bouton) => {
-    bouton.addEventListener("click", () => {
-      mode = bouton.dataset.mode;
-      nouvellePartie();
-    });
+  $("play").addEventListener("click", () => {
+    mode = document.querySelector('input[name="mode"]:checked').value;
+    nbChoix = Number(document.querySelector('input[name="niveau"]:checked').value);
+    nouvellePartie();
   });
 </script>
 </body>

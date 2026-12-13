@@ -20,12 +20,16 @@ Deux modes de jeu au choix :
 - **Numéro → nom** : on voit un numéro (par exemple `31`) et on cherche le département
 - **Nom → numéro** : on voit un nom (par exemple `Gers`) et on cherche son numéro
 
-Dans les deux modes :
+Deux niveaux de difficulté au choix :
+
+- **Standard** : 4 réponses possibles par question
+- **Avancé** : 9 réponses possibles par question
+
+Dans tous les cas :
 
 - 10 questions par partie, tirées au hasard parmi les 101 départements (outre-mer compris)
-- Chaque question propose 4 réponses
 - Le résultat de chaque réponse s'affiche immédiatement
-- Le score final s'affiche à la fin, avec un bouton pour rejouer ou changer de mode
+- Le score final s'affiche à la fin, avec un bouton pour rejouer ou revenir au menu
 
 ## Idées pour la suite
 
