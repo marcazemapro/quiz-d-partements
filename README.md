@@ -2,17 +2,22 @@
 
 Un quiz pour apprendre et réviser les départements français.
 
-## Objectif
+## Comment jouer
 
-Se tester sur les départements de France : retrouver le nom d'un département à partir de son numéro, ou son numéro à partir de son nom.
+1. Téléchargez le fichier `index.html`.
+2. Ouvrez-le dans votre navigateur (double-clic).
 
-## État du projet
+Aucune installation ni connexion internet n'est nécessaire.
 
-Le projet est en cours de création. Le quiz lui-même n'est pas encore développé.
+## Fonctionnement
+
+- 10 questions par partie, tirées au hasard parmi les 101 départements (outre-mer compris)
+- Chaque question donne un numéro (par exemple `31`) et propose 4 noms de départements
+- Le résultat de chaque réponse s'affiche immédiatement
+- Le score final s'affiche à la fin, avec un bouton pour rejouer
 
 ## Idées pour la suite
 
-- Questions numéro → nom du département
 - Questions nom → numéro du département
-- Affichage du score à la fin de chaque partie
-- Une version jouable directement dans le navigateur
+- Choix du nombre de questions par partie
+- Une version jouable en ligne, sans téléchargement
