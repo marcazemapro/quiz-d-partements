@@ -75,6 +75,8 @@
     border-color: var(--accent);
   }
   @media (prefers-color-scheme: dark) { button.primary { color: #10131a; } }
+  button.secondary { margin-top: 10px; width: 100%; text-align: center; }
+  button small { color: var(--muted); }
   .feedback { min-height: 1.5em; margin: 14px 0 0; font-weight: 600; }
   .score { font-size: 2.2rem; font-weight: 700; margin: 8px 0; }
   [hidden] { display: none; }
@@ -83,7 +85,14 @@
 <body>
 <main>
   <h1>Quiz des départements</h1>
-  <p class="sub">Retrouve le département à partir de son numéro.</p>
+  <p class="sub" id="sub">Choisis ton mode de jeu.</p>
+
+  <section id="menu">
+    <div class="choices">
+      <button type="button" data-mode="numero-nom">Numéro → nom<br><small>Retrouver le département à partir de son numéro</small></button>
+      <button type="button" data-mode="nom-numero">Nom → numéro<br><small>Retrouver le numéro à partir du nom du département</small></button>
+    </div>
+  </section>
 
   <section id="game" hidden>
     <div class="progress" id="progress"></div>
@@ -98,6 +107,7 @@
     <p class="score" id="score"></p>
     <p id="comment"></p>
     <button class="primary" id="restart">Rejouer</button>
+    <button class="secondary" id="change-mode">Changer de mode</button>
   </section>
 </main>
 
@@ -144,8 +154,11 @@
   const NB_CHOIX = 4;
 
   const $ = (id) => document.getElementById(id);
-  const game = $("game"), end = $("end");
+  const menu = $("menu"), game = $("game"), end = $("end");
 
+  // "numero-nom" : on voit le numéro, on cherche le nom
+  // "nom-numero" : on voit le nom, on cherche le numéro
+  let mode = "numero-nom";
   let questions = [];
   let index = 0;
   let score = 0;
@@ -159,24 +172,47 @@
     return copie;
   }
 
+  function afficherMenu() {
+    game.hidden = true;
+    end.hidden = true;
+    menu.hidden = false;
+    $("sub").textContent = "Choisis ton mode de jeu.";
+  }
+
   function nouvellePartie() {
     questions = melanger(DEPARTEMENTS).slice(0, QUESTIONS_PAR_PARTIE);
     index = 0;
     score = 0;
+    menu.hidden = true;
     end.hidden = true;
     game.hidden = false;
+    $("sub").textContent = mode === "numero-nom"
+      ? "Retrouve le département à partir de son numéro."
+      : "Retrouve le numéro à partir du nom du département.";
     afficherQuestion();
   }
 
   function afficherQuestion() {
     const [numero, nom] = questions[index];
+    const numeroVersNom = mode === "numero-nom";
+
+    // Ce qu'on affiche dans la question, et ce qu'il faut trouver
+    const indice = numeroVersNom ? numero : nom;
+    const bonneReponse = numeroVersNom ? nom : numero;
+    const position = numeroVersNom ? 1 : 0;
+
     const autres = melanger(DEPARTEMENTS.filter(([n]) => n !== numero))
       .slice(0, NB_CHOIX - 1)
-      .map(([, n]) => n);
-    const choix = melanger([nom, ...autres]);
+      .map((d) => d[position]);
+    const choix = melanger([bonneReponse, ...autres]);
 
     $("progress").textContent = `Question ${index + 1} sur ${questions.length}`;
-    $("question").innerHTML = `Quel est le département <strong>${numero}</strong> ?`;
+    $("question").textContent = numeroVersNom
+      ? "Quel est le département "
+      : "Quel est le numéro du département ";
+    const fort = document.createElement("strong");
+    fort.textContent = indice;
+    $("question").append(fort, " ?");
     $("feedback").textContent = "";
     $("next").hidden = true;
 
@@ -186,7 +222,7 @@
       const bouton = document.createElement("button");
       bouton.type = "button";
       bouton.textContent = texte;
-      bouton.addEventListener("click", () => repondre(bouton, texte, nom));
+      bouton.addEventListener("click", () => repondre(bouton, texte, bonneReponse));
       zone.appendChild(bouton);
     });
   }
@@ -234,8 +270,14 @@
 
   $("next").addEventListener("click", suite);
   $("restart").addEventListener("click", nouvellePartie);
+  $("change-mode").addEventListener("click", afficherMenu);
 
-  nouvellePartie();
+  document.querySelectorAll("#menu button").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+      mode = bouton.dataset.mode;
+      nouvellePartie();
+    });
+  });
 </script>
 </body>
 </html>
