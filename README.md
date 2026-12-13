@@ -4,10 +4,14 @@ Un quiz pour apprendre et réviser les départements français.
 
 ## Comment jouer
 
+**En ligne** : https://marcazemapro.github.io/quiz-d-partements/
+
+**Sur votre ordinateur** :
+
 1. Téléchargez le fichier `index.html`.
 2. Ouvrez-le dans votre navigateur (double-clic).
 
-Aucune installation ni connexion internet n'est nécessaire.
+Dans ce cas, aucune installation ni connexion internet n'est nécessaire.
 
 ## Fonctionnement
 
@@ -26,4 +30,3 @@ Dans les deux modes :
 ## Idées pour la suite
 
 - Choix du nombre de questions par partie
-- Une version jouable en ligne, sans téléchargement
