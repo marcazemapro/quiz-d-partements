@@ -53,19 +53,12 @@
   .question { font-size: 1.25rem; margin: 0 0 16px; }
   .question strong { color: var(--accent); font-size: 1.6rem; }
   .choices { display: grid; gap: 10px; }
-  /* Niveau avancé : 9 réponses en 3 colonnes de 3 */
-  .choices.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .choices.cols-3 button {
-    padding: 12px 6px;
-    font-size: 0.9rem;
+  /* Niveau avancé : 8 réponses en 2 colonnes de 4 */
+  .choices.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .choices.cols-2 button {
     text-align: center;
     overflow-wrap: break-word;
     hyphens: auto;
-  }
-  @media (max-width: 420px) {
-    body { padding: 10px; }
-    main { padding: 16px; }
-    .choices.cols-3 button { font-size: 0.85rem; }
   }
   fieldset { margin: 0 0 18px; padding: 0; border: 0; display: grid; gap: 10px; }
   legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
@@ -258,7 +251,7 @@
   // "numero-nom" : on voit le numéro, on cherche le nom
   // "nom-numero" : on voit le nom, on cherche le numéro
   let mode = "numero-nom";
-  // Nombre de réponses proposées : 4 (standard) ou 9 (avancé)
+  // Nombre de réponses proposées : 4 (standard) ou 8 (avancé)
   let nbChoix = 4;
   let questions = [];
   let index = 0;
@@ -323,7 +316,7 @@
     zone.innerHTML = "";
     // En mode avancé, les réponses sont réparties en colonnes pour tenir à l'écran
     zone.className = "choices";
-    if (nbChoix > 4) zone.classList.add("cols-3");
+    if (nbChoix > 4) zone.classList.add("cols-2");
     choix.forEach((texte) => {
       const bouton = document.createElement("button");
       bouton.type = "button";
@@ -380,13 +373,13 @@
 
   $("play").addEventListener("click", () => {
     mode = document.querySelector('input[name="mode"]:checked').value;
-    nbChoix = $("avance").checked ? 9 : 4;
+    nbChoix = $("avance").checked ? 8 : 4;
     nouvellePartie();
   });
 
   $("avance").addEventListener("change", () => {
     $("switch-hint").textContent = $("avance").checked
-      ? "Activé : 9 réponses possibles"
+      ? "Activé : 8 réponses possibles"
       : "Désactivé : 4 réponses possibles";
   });
 </script>

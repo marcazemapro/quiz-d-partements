@@ -23,7 +23,7 @@ Deux modes de jeu au choix :
 Deux niveaux de difficulté, avec un interrupteur dans le menu :
 
 - **Standard** (interrupteur éteint) : 4 réponses possibles par question
-- **Avancé** (interrupteur allumé) : 9 réponses possibles, présentées en 3 colonnes de 3
+- **Avancé** (interrupteur allumé) : 8 réponses possibles, présentées en 2 colonnes de 4
 
 Dans tous les cas :
 
