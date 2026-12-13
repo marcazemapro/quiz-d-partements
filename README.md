@@ -29,6 +29,7 @@ Dans tous les cas :
 
 - 10 questions par partie, tirées au hasard parmi les 101 départements (outre-mer compris)
 - Le résultat de chaque réponse s'affiche immédiatement
+- Après chaque réponse, le jeu passe tout seul à la question suivante (ou au score final) au bout de 3 secondes, pendant lesquelles une barre se remplit dans le bouton « Suivant » ; un clic sur ce bouton permet d'aller plus vite
 - Le score final s'affiche à la fin, avec un bouton pour rejouer ou revenir au menu
 
 ## Idées pour la suite
